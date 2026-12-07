@@ -1,0 +1,7 @@
+.process-top{background:linear-gradient(var(--olive) 0,var(--olive) 55%,#000 100%);overflow:hidden}
+.process{padding:70px 0 60px}
+.process__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);row-gap:clamp(24px,5vw,64px)}
+.process__grid .card{aspect-ratio:1.5/1}
+.wm-end{overflow:hidden;padding-top:40px}
+.wm-end img{filter:brightness(0);opacity:.9}
+@media (max-width:640px){.process__grid{grid-template-columns:1fr}}
