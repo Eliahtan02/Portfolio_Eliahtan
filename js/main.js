@@ -6,9 +6,10 @@ nav?.querySelector('.nav__toggle').addEventListener('click',e=>{
 const EXTS=['jpg','jpeg','png','webp','avif'];
 document.querySelectorAll('.card img').forEach(img=>{
   const tried=new Set();
-  const m=img.getAttribute('src').match(/^(.*)\.(\w+)$/);
+  const m=(img.dataset.full||img.getAttribute('src')).match(/^(.*)\.(\w+)$/);
   if(m)tried.add(m[2].toLowerCase());
   const f=()=>{
+    if(img.dataset.full&&!img.src.endsWith(img.dataset.full)){img.src=img.dataset.full;return}
     const next=m&&EXTS.find(e=>!tried.has(e));
     if(next){tried.add(next);img.src=m[1]+'.'+next;return}
     img.classList.add('is-empty');
