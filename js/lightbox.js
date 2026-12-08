@@ -40,7 +40,7 @@
     const els=[...box.querySelectorAll(g.item)];
     const build=()=>els.filter(valid).map(el=>{
       const im=el.querySelector('img');
-      return{el,src:im.currentSrc||im.src,alt:im.alt,cap:(g.cap&&el.querySelector(g.cap)?.textContent)||''};
+      return{el,src:im.dataset.full||el.getAttribute('href')||im.currentSrc||im.src,alt:im.alt,cap:(g.cap&&el.querySelector(g.cap)?.textContent)||''};
     });
     els.forEach(el=>{
       el.setAttribute('data-lb','');
